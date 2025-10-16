@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - Fisioterapeutas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 375px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #6fa8dc, #4a90e2);
+            height: 160px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .status-bar {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            width: 20px;
+            height: 20px;
+            background: rgba(0,0,0,0.8);
+            border-radius: 50%;
+        }
+
+        .header-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .header-subtitle {
+            font-size: 16px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .clouds {
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" fill="%23ffffff"/></svg>') no-repeat;
+            background-size: cover;
+        }
+
+        .fisioterapeutas-section {
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+            margin-top: -30px;
+        }
+
+        .section-intro {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .section-intro:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .intro-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .intro-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .intro-text {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .fisioterapeutas-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 120px;
+        }
+
+        .fisioterapeuta-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fisioterapeuta-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+
+        .fisioterapeuta-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(74, 144, 226, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .fisioterapeuta-card:hover::before {
+            left: 100%;
+        }
+
+        .avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .fisioterapeuta-card:hover .avatar {
+            border-color: #4a90e2;
+            transform: scale(1.1);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .fisio-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .fisio-specialty {
+            font-size: 12px;
+            color: #4a90e2;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .fisio-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: blink 2s infinite;
+        }
+
+        .status-online {
+            background: #28a745;
+        }
+
+        .status-busy {
+            background: #ffc107;
+        }
+
+        .status-offline {
+            background: #dc3545;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        .status-text {
+            font-size: 11px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .chat-btn {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chat-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+        }
+
+        .chat-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+        }
+
+        .chat-btn:active::before {
+            width: 200px;
+            height: 200px;
+        }
+
+        .chat-btn:disabled {
+            background: #e9ecef;
+            color: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .chat-btn:disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .rating {
+            display: flex;
+            justify-content: center;
+            gap: 2px;
+            margin-bottom: 10px;
+        }
+
+        .star {
+            font-size: 12px;
+            color: #ffc107;
+        }
+
+        .star.empty {
+            color: #e9ecef;
+        }
+
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            background: #25d366;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128c7e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 375px;
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .nav-items {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 8px;
+            border-radius: 10px;
+        }
+
+        .nav-item:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+        }
+
+        .nav-item.active {
+            color: #4a90e2;
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 4px;
+        }
+
+        .add-btn {
+            background: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(74, 144, 226, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .add-btn:hover {
+            background: #357abd;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(74, 144, 226, 0.4);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 10000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 300px;
+            width: 90%;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fisioterapeuta-card {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .fisioterapeuta-card:nth-child(1) { animation-delay: 0.1s; }
+        .fisioterapeuta-card:nth-child(2) { animation-delay: 0.2s; }
+        .fisioterapeuta-card:nth-child(3) { animation-delay: 0.3s; }
+        .fisioterapeuta-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .fisioterapeutas-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .fisioterapeuta-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="status-bar"></div>
+            <h1 class="header-title">
+                <img src="imagens/logo.png" alt="" height="170px" width="170px">
+            </h1>
+            <p class="header-subtitle">Converse com especialistas</p>
+            <div class="clouds"></div>
+        </div>
+
+        <div class="fisioterapeutas-section">
+            <div class="section-intro">
+                <div class="intro-icon"></div>
+                <h2 class="intro-title">Escolha seu Fisioterapeuta</h2>
+                <p class="intro-text">Converse diretamente com nossos especialistas e tire suas dúvidas sobre tratamentos e exercícios</p>
+            </div>
+
+            <div class="fisioterapeutas-grid">
+                <div class="fisioterapeuta-card" onclick="iniciarChat('Dr. Ana Silva')">
+                    <div class="avatar">
+                        <div class="avatar-placeholder"><img src="imagens/drana.jpg"></div>
+                    </div>
+                    <h3 class="fisio-name">Dr. Ana Silva</h3>
+                    <p class="fisio-specialty">Ortopedia</p>
+                    <div class="rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <div class="fisio-status">
+                        <span class="status-dot status-online"></span>
+                        <span class="status-text">Online</span>
+                    </div>
+                    <button class="chat-btn">Iniciar Chat</button>
+                </div>
+
+                <div class="fisioterapeuta-card" onclick="iniciarChat('Dr. Carlos Santos')">
+                    <div class="avatar">
+                        <div class="avatar-placeholder"><img src="imagens/drcarlos.png"></div>
+                    </div>
+                    <h3 class="fisio-name">Dr. Carlos Santos</h3>
+                    <p class="fisio-specialty">Neurologia</p>
+                    <div class="rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star empty">★</span>
+                    </div>
+                    <div class="fisio-status">
+                        <span class="status-dot status-busy"></span>
+                        <span class="status-text">Ocupado</span>
+                    </div>
+                    <button class="chat-btn">Iniciar Chat</button>
+                </div>
+
+                <div class="fisioterapeuta-card" onclick="iniciarChat('Dra. Maria Oliveira')">
+                    <div class="avatar">
+                        <div class="avatar-placeholder"><img src="imagens/drmaria.jpg"></div>
+                    </div>
+                    <h3 class="fisio-name">Dra. Maria Oliveira</h3>
+                    <p class="fisio-specialty">Respiratória</p>
+                    <div class="rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <div class="fisio-status">
+                        <span class="status-dot status-online"></span>
+                        <span class="status-text">Online</span>
+                    </div>
+                    <button class="chat-btn">Iniciar Chat</button>
+                </div>
+
+                <div class="fisioterapeuta-card" onclick="iniciarChat('Dr. João Pereira')">
+                    <div class="avatar">
+                        <div class="avatar-placeholder"><img src="imagens/drjoao.webp"></div>
+                    </div>
+                    <h3 class="fisio-name">Dr. João Pereira</h3>
+                    <p class="fisio-specialty">Esportiva</p>
+                    <div class="rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star empty">★</span>
+                    </div>
+                    <div class="fisio-status">
+                        <span class="status-dot status-offline"></span>
+                        <span class="status-text">Offline</span>
+                    </div>
+                    <button class="chat-btn" disabled>Indisponível</button>
+                </div>
+            </div>
+        </div>
+
+        <button class="whatsapp-btn" onclick="abrirWhatsApp()">
+            WhatsApp
+        </button>
+
+        <nav class="bottom-nav">
+    <div class="nav-items">
+        <div class="nav-item active" onclick="window.location.href='index.html'">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9,22 9,12 15,12 15,22"></polyline>
+            </svg>
+        </div>
+
+        <div class="nav-item" onclick="window.location.href='carrinho.html'">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+        </div>
+
+        <a href="sinaldemais.html"><button class="add-btn" onclick="showAddModal()">+</button></a>
+
+        <div class="nav-item" onclick="window.location.href='servicos.html'">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+        </div>
+
+        <div class="nav-item" onclick="window.location.href='perfil.html'">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+        </div>
+    </div>
+</nav>
+
+        <div class="modal" id="chatModal">
+            <div class="modal-content">
+                <button class="modal-close" onclick="fecharModal()">&times;</button>
+                <div id="modalContent">
+                    <h3>Iniciando conversa...</h3>
+                    <p>Você será redirecionado para o chat em instantes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function iniciarChat(nomeFisioterapeuta) {
+            const modal = document.getElementById('chatModal');
+            const modalContent = document.getElementById('modalContent');
+            
+            modalContent.innerHTML = `
+                <div style="margin-bottom: 20px;">
+                    <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #4a90e2, #357abd); margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;"></div>
+                    <h3 style="margin-bottom: 10px;">Conectando com ${nomeFisioterapeuta}</h3>
+                    <p style="color: #666; margin-bottom: 20px;">Aguarde enquanto estabelecemos a conexão...</p>
+                    <div style="width: 100%; height: 4px; background: #e9ecef; border-radius: 2px; overflow: hidden;">
+                        <div style="width: 0%; height: 100%; background: linear-gradient(135deg, #4a90e2, #357abd); border-radius: 2px; animation: loading 2s ease-in-out forwards;"></div>
+                    </div>
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+            
+            setTimeout(() => {
+                modalContent.innerHTML = `
+                    <div style="margin-bottom: 20px;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: #28a745; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">✓</div>
+                        <h3 style="margin-bottom: 10px;">Conectado!</h3>
+                        <p style="color: #666;">Chat com ${nomeFisioterapeuta} iniciado com sucesso.</p>
+                    </div>
+                `;
+                
+                setTimeout(() => {
+                    fecharModal();
+                }, 1500);
+            }, 2000);
+        }
+
+        function fecharModal() {
+            document.getElementById('chatModal').style.display = 'none';
+        }
+
+        function abrirWhatsApp() {
+            window.open('https://wa.me/5511999999999?text=Olá! Gostaria de agendar uma consulta de fisioterapia.', '_blank');
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes loading {
+                0% { width: 0%; }
+                100% { width: 100%; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('chatModal');
+            if (event.target === modal) {
+                fecharModal();
+            }
+        }
+
+        document.querySelectorAll('.fisioterapeuta-card').forEach(card => {
+            card.addEventListener('mousedown', function() {
+                this.style.transform = 'translateY(-5px) scale(0.98)';
+            });
+            
+            card.addEventListener('mouseup', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+            });
+        });
+    </script>
+</body>
+</html>
