@@ -3,563 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/equipamentos.css">
     <title>TOOLSTEP</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #f5f5f5;
-            min-height: 100vh;
-        }
-
-        .container {
-            max-width: 375px;
-            margin: 0 auto;
-            background: white;
-            min-height: 100vh;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .header {
-            background: linear-gradient(135deg, #357abd, #4a90e2);
-            height: 120px;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 20px;
-            color: white;
-        }
-
-        .back-btn {
-            background: rgba(255,255,255,0.2);
-            border: none;
-            color: white;
-            font-size: 24px;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .back-btn:hover {
-            background: rgba(255,255,255,0.3);
-            transform: scale(1.1);
-        }
-
-        .header-title {
-            font-size: 18px;
-            font-weight: 600;
-        }
-
-        .heart-btn {
-            background: rgba(255,255,255,0.2);
-            border: none;
-            color: white;
-            font-size: 20px;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .heart-btn:hover {
-            background: rgba(255,255,255,0.3);
-            transform: scale(1.1);
-        }
-
-        .heart-btn.liked {
-            color: #ff6b6b;
-            background: rgba(255,255,255,0.3);
-        }
-
-        .product-image-section {
-            position: relative;
-            padding: 20px;
-            text-align: center;
-            background: white;
-        }
-
-        .product-image-main {
-            width: 200px;
-            height: 200px;
-            background: #f8f9fa;
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 80px;
-            color: #4a90e2;
-            margin: 0 auto 20px;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .product-image-main:hover {
-            transform: scale(1.05);
-        }
-
-        .product-thumbnails {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .thumbnail {
-            width: 50px;
-            height: 50px;
-            background: #f0f0f0;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            color: #4a90e2;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-        }
-
-        .thumbnail.active {
-            border-color: #4a90e2;
-            background: #e8f5e8;
-        }
-
-        .thumbnail:hover {
-            transform: scale(1.1);
-        }
-
-        .product-details {
-            padding: 20px;
-            background: white;
-        }
-
-        .product-title {
-            font-size: 24px;
-            font-weight: 700;
-            color: #333;
-            margin-bottom: 10px;
-        }
-
-        .product-rating {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            margin-bottom: 15px;
-        }
-
-        .stars {
-            color: #ffa726;
-            font-size: 14px;
-        }
-
-        .rating-text {
-            font-size: 12px;
-            color: #666;
-        }
-
-        .product-description {
-            font-size: 14px;
-            color: #666;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        .rental-options {
-            background: #f8f9fa;
-            border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        .rental-title {
-            font-size: 18px;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 15px;
-        }
-
-        .rental-option {
-            background: white;
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 10px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-            position: relative;
-        }
-
-        .rental-option:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-
-        .rental-option.selected {
-            border-color: #4a90e2;
-            background: #e8f5e8;
-        }
-
-        .rental-option.selected::before {
-            content: '✓';
-            position: absolute;
-            top: 10px;
-            right: 15px;
-            color: #4a90e2;
-            font-weight: bold;
-            font-size: 16px;
-        }
-
-        .rental-period {
-            font-size: 16px;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 5px;
-        }
-
-        .rental-price {
-            font-size: 20px;
-            font-weight: 700;
-            color: #4a90e2;
-            margin-bottom: 3px;
-        }
-
-        .rental-savings {
-            font-size: 12px;
-            color: #ff6b6b;
-            font-weight: 500;
-        }
-
-        .rental-total {
-            font-size: 12px;
-            color: #666;
-        }
-
-        .features-section {
-            padding: 20px;
-            background: white;
-        }
-
-        .features-title {
-            font-size: 18px;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 15px;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-        .feature-card {
-            background: #f8f9fa;
-            border-radius: 10px;
-            padding: 15px;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-2px);
-            background: #e8f5e8;
-        }
-
-        .feature-icon {
-            font-size: 24px;
-            margin-bottom: 8px;
-        }
-
-        .feature-name {
-            font-size: 12px;
-            color: #666;
-            font-weight: 500;
-        }
-
-        .delivery-info {
-            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
-            border-radius: 15px;
-            padding: 20px;
-            margin: 20px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .delivery-info::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
-            transform: rotate(45deg);
-            animation: shine 3s infinite;
-        }
-
-        @keyframes shine {
-            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
-            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
-        }
-
-        .delivery-icon {
-            font-size: 32px;
-            margin-bottom: 10px;
-        }
-
-        .delivery-title {
-            font-size: 16px;
-            font-weight: 600;
-            color: #2e7d32;
-            margin-bottom: 5px;
-        }
-
-        .delivery-subtitle {
-            font-size: 14px;
-            color: #424242;
-        }
-
-        .action-buttons {
-            padding: 20px;
-            background: white;
-            position: sticky;
-            bottom: 80px;
-            z-index: 100;
-            border-top: 1px solid #e0e0e0;
-        }
-
-        .price-section {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-
-        .current-price {
-            font-size: 24px;
-            font-weight: 700;
-            color: #4caf50;
-        }
-
-        .original-price {
-            font-size: 16px;
-            color: #999;
-            text-decoration: line-through;
-        }
-
-        .buttons-row {
-            display: flex;
-            gap: 10px;
-        }
-
-        .btn {
-            flex: 1;
-            padding: 15px;
-            border: none;
-            border-radius: 25px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn-primary {
-            background: #4a90e2;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #4a90e2;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
-        }
-
-        .btn-secondary {
-            background: #e9ecef;
-            color: #333;
-        }
-
-        .btn-secondary:hover {
-            background: #dee2e6;
-            transform: translateY(-2px);
-        }
-
-        .whatsapp-btn {
-            position: fixed;
-            bottom: 90px;
-            right: 20px;
-            background: #25d366;
-            color: white;
-            border: none;
-            border-radius: 30px;
-            padding: 12px 20px;
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
-            z-index: 1000;
-            transition: all 0.3s ease;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
-
-        .whatsapp-btn:hover {
-            background: #128c7e;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.4);
-        }
-
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            max-width: 375px;
-            background: white;
-            padding: 15px 20px;
-            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
-            z-index: 1000;
-        }
-
-        .nav-items {
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-        }
-
-        .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            padding: 8px;
-            border-radius: 10px;
-        }
-
-        .nav-item:hover {
-            background: #f8f9fa;
-            transform: translateY(-2px);
-        }
-
-        .nav-item.active {
-            color: #4a90e2;
-        }
-
-        .nav-icon {
-            width: 24px;
-            height: 24px;
-            margin-bottom: 4px;
-            font-size: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .add-btn {
-            background: #4a90e2;
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 60px;
-            height: 60px;
-            font-size: 24px;
-            cursor: pointer;
-            box-shadow: 0 4px 20px rgba(76, 175, 80, 0.3);
-            transition: all 0.3s ease;
-        }
-
-        .add-btn:hover {
-            background: #4a90e2;
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 8px 30px rgba(76, 175, 80, 0.4);
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-            z-index: 10000;
-            backdrop-filter: blur(5px);
-        }
-
-        .modal-content {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            max-width: 320px;
-            width: 90%;
-            animation: modalIn 0.3s ease;
-            text-align: center;
-        }
-
-        @keyframes modalIn {
-            0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0; }
-            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 10px;
-            right: 15px;
-            background: none;
-            border: none;
-            font-size: 24px;
-            cursor: pointer;
-            color: #666;
-        }
-
-        .modal-icon {
-            font-size: 48px;
-            margin-bottom: 20px;
-        }
-
-        .modal-title {
-            font-size: 20px;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 10px;
-        }
-
-        .modal-text {
-            font-size: 14px;
-            color: #666;
-            margin-bottom: 20px;
-            line-height: 1.5;
-        }
-
-        @media (max-width: 480px) {
-            .container {
-                max-width: 100%;
-            }
-        }
-    </style>
 </head>
 <body>
     <div class="container">
@@ -590,31 +35,17 @@
             <div class="rental-options">
                 <div class="rental-title">Opções de Aluguel</div>
                 
-                <div class="rental-option" onclick="selectRentalOption(this, 89, 'Mensal')">
+                <div class="rental-option" onclick="selectRentalOption(this, 79, 'Mensal')">
                     <div class="rental-period">1 Mês</div>
                     <div class="rental-price">R$ 79,00</div>
                     <div class="rental-total">Total: R$ 79,00</div>
                 </div>
 
-                <div class="rental-option selected" onclick="selectRentalOption(this, 159, 'Trimestral')">
-                    <div class="rental-period">3 Meses</div>
-                    <div class="rental-price">R$ 159,00</div>
-                    <div class="rental-savings">Economize R$ 108!</div>
-                    <div class="rental-total">Total: R$ 139,00 (R$ 53/mês)</div>
-                </div>
-
-                <div class="rental-option" onclick="selectRentalOption(this, 269, 'Semestral')">
-                    <div class="rental-period">6 Meses</div>
-                    <div class="rental-price">R$ 229,00</div>
-                    <div class="rental-savings">Economize R$ 265!</div>
-                    <div class="rental-total">Total: R$ 269,00 (R$ 45/mês)</div>
-                </div>
-
-                <div class="rental-option" onclick="selectRentalOption(this, 449, 'Anual')">
+                <div class="rental-option" onclick="selectRentalOption(this, 754, 'Anual')">
                     <div class="rental-period">12 Meses</div>
-                    <div class="rental-price">R$ 409,00</div>
-                    <div class="rental-savings">Economize R$ 659!</div>
-                    <div class="rental-total">Total: R$ 409,00 (R$ 37/mês)</div>
+                    <div class="rental-price">R$ 754,00</div>
+                    <div class="rental-savings">Economize R$ 194!</div>
+                    <div class="rental-total">Total: R$ 194,00 (R$ 62/mês)</div>
                 </div>
             </div>
         </div>
@@ -623,19 +54,19 @@
             <div class="features-title">Características</div>
             <div class="features-grid">
                 <div class="feature-card">
-                    <div class="feature-icon">⚖️</div>
+                    <div class="feature-icon"></div>
                     <div class="feature-name">Até 100kg</div>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">📏</div>
+                    <div class="feature-icon"></div>
                     <div class="feature-name">Ajustável</div>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">🛡️</div>
+                    <div class="feature-icon"></div>
                     <div class="feature-name">Material Resistente</div>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">✨</div>
+                    <div class="feature-icon"></div>
                     <div class="feature-name">Higienizada</div>
                 </div>
             </div>
@@ -650,12 +81,12 @@
         <div class="action-buttons">
             <div class="price-section">
                 <div>
-                    <div class="current-price" id="currentPrice">R$ 159,00</div>
-                    <div class="original-price" id="originalPrice">R$ 267,00</div>
+                    <div class="current-price" id="currentPrice">R$ 79,00</div>
+                    <div class="original-price" id="originalPrice">R$ 89,00</div>
                 </div>
                 <div style="text-align: right; font-size: 12px; color: #666;">
-                    <div id="selectedPeriod">3 meses</div>
-                    <div>Economize R$ 108</div>
+                    <div id="selectedPeriod">1 mês</div>
+                    <div>Economize R$ 10</div>
                 </div>
             </div>
             <div class="buttons-row">
@@ -667,8 +98,6 @@
                 </button>
             </div>
         </div>
-
-        <button class="whatsapp-btn" onclick="openWhatsApp()">WhatsApp</button>
 
         <nav class="bottom-nav">
     <div class="nav-items">
@@ -698,7 +127,7 @@
             </svg>
         </div>
 
-        <div class="nav-item" onclick="window.location.href='perfil.html'">
+        <div class="nav-item" onclick="window.location.href='login.html'">
             <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                 <circle cx="12" cy="7" r="4"></circle>
@@ -748,16 +177,12 @@
             document.getElementById('currentPrice').textContent = `R$ ${price},00`;
             
             const originalPrices = {
-                'Mensal': 89,
-                'Trimestral': 267,
-                'Semestral': 534,
-                'Anual': 1068
+                'Mensal': 79,
+                'Anual': 948
             };
             
             const periods = {
                 'Mensal': '1 mês',
-                'Trimestral': '3 meses',
-                'Semestral': '6 meses',
                 'Anual': '12 meses'
             };
             
@@ -768,7 +193,31 @@
         }
 
         function addToCart() {
-            alert(`Andador Premium adicionado ao carrinho!\nPeríodo: ${selectedPeriod}\nValor: R$ ${selectedPrice},00`);
+        const product = {
+            id: Date.now(), // ID único
+            name: 'Andador Premium',
+            image: 'imagens/andadortransparente.png',
+            price: selectedPrice,
+            period: selectedPeriod,
+            quantity: 1
+        };
+
+        // Recupera o carrinho atual do localStorage (ou cria um novo)
+        let cart = JSON.parse(localStorage.getItem('cartData')) || [];
+
+         // Verifica se o produto já está no carrinho
+        const existing = cart.find(item => item.name === product.name && item.period === product.period);
+            if (existing) {
+                existing.quantity += 1;
+            } else {    
+                cart.push(product);
+            }
+
+        // Salva novamente no localStorage
+        localStorage.setItem('cartData', JSON.stringify(cart));
+
+        // Feedback para o usuário
+        alert(`✅ ${product.name} (${product.period}) adicionado ao carrinho!`);
         }
 
         function rentNow() {
@@ -777,11 +226,6 @@
 
         function closeModal() {
             document.getElementById('successModal').style.display = 'none';
-        }
-
-        function openWhatsApp() {
-            const message = encodeURIComponent(`Olá! Tenho interesse no aluguel do Andador Premium por ${selectedPeriod} no valor de R$ ${selectedPrice},00. Podem me ajudar?`);
-            window.open(`https://wa.me/5511999999999?text=${message}`, '_blank');
         }
 
         function navigate(page) {

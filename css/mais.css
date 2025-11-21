@@ -1,0 +1,148 @@
+/* === ÁREA DE ADIÇÃO DE PRODUTOS === */
+
+.add-product-section {
+  padding: 25px;
+  position: relative;
+  z-index: 10;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.add-product-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.add-product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+.add-product-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #4a90e2;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Campos de formulário */
+.add-product-form .form-group {
+  margin-bottom: 18px;
+}
+
+.add-product-form .form-label {
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.add-product-form .form-input,
+.add-product-form textarea,
+.add-product-form select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  font-size: 15px;
+  color: #555;
+  transition: all 0.3s ease;
+}
+
+.add-product-form .form-input:focus,
+.add-product-form textarea:focus,
+.add-product-form select:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.15);
+}
+
+/* Upload de imagem */
+.image-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f8f9fa;
+  border: 2px dashed #cfd8dc;
+  border-radius: 15px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.image-upload:hover {
+  background: #f1f3f5;
+  border-color: #4a90e2;
+  transform: scale(1.02);
+}
+
+.image-upload input {
+  display: none;
+}
+
+.image-upload span {
+  color: #4a90e2;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+.preview-image {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  margin-top: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  animation: fadeInUp 0.5s ease both;
+}
+
+/* Botão de salvar */
+.add-product-btn {
+  background: linear-gradient(135deg, #4a90e2, #357abd);
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  width: 100%;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(74, 144, 226, 0.25);
+}
+
+.add-product-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  background: linear-gradient(135deg, #357abd, #2a65a8);
+  box-shadow: 0 8px 25px rgba(74, 144, 226, 0.35);
+}
+
+/* Animação suave */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+  .add-product-card {
+    padding: 20px;
+    border-radius: 15px;
+  }
+
+  .add-product-title {
+    font-size: 18px;
+  }
+}

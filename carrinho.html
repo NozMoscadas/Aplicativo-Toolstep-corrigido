@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu Carrinho | TOOLSTEP</title>
+  <link rel="stylesheet" href="css/carrinho.css">
+</head>
+<body>
+  <header>
+    <button onclick="window.location.href='index.html'" style="background:none;border:none;color:white;font-size:18px;">←</button>
+    <h1>Meu Carrinho</h1>
+    <span id="cartCount">0 itens</span>
+  </header>
+
+  <div class="cart-container">
+    <div id="cartItems"></div>
+    <div id="emptyCart" class="empty-cart" style="display:none;">
+      🛒 Seu carrinho está vazio.<br><br>
+      <button onclick="window.location.href='index.html'" style="padding:10px 20px;background:#4a90e2;color:white;border:none;border-radius:8px;">Voltar às compras</button>
+    </div>
+
+    <div id="summarySection" class="summary">
+      <div><span>Subtotal:</span><span id="subtotal">R$ 0,00</span></div>
+      <div><span>Entrega:</span><span id="deliveryFee">R$ 0,00</span></div>
+      <div id="discountRow" style="display:none;"><span>Desconto:</span><span id="discount">- R$ 0,00</span></div>
+      <div class="summary-total"><span>Total:</span><span id="total">R$ 0,00</span></div>
+      <button class="checkout-btn" onclick="checkout()">Finalizar Pedido</button>
+    </div>
+  </div>
+<nav class="bottom-nav">
+    <div class="nav-items">
+        <div class="nav-item active" onclick="window.location.href='index.html'">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9,22 9,12 15,12 15,22"></polyline>
+            </svg>
+        </div>
+        
+        <div class="nav-item" onclick="window.location.href='servicos.html'">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+        </div>
+
+        <div class="nav-item" onclick="window.location.href='login.html'">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+        </div>
+    </div>
+</nav>
+  <script>
+    let cartData = JSON.parse(localStorage.getItem('cartData')) || [];
+    let deliveryFees = { express: 25.00, standard: 15.00, pickup: 0.00 };
+    let selectedDelivery = 'express';
+    let promoDiscount = 0;
+    let promoCode = '';
+
+    document.addEventListener('DOMContentLoaded', function() {
+      renderCart();
+      updateSummary();
+    });
+
+    function renderCart() {
+      const cartItemsContainer = document.getElementById('cartItems');
+      const emptyCart = document.getElementById('emptyCart');
+      const summarySection = document.getElementById('summarySection');
+
+      if (cartData.length === 0) {
+        cartItemsContainer.style.display = 'none';
+        emptyCart.style.display = 'block';
+        summarySection.style.display = 'none';
+        document.getElementById('cartCount').textContent = '0 itens';
+        return;
+      }
+
+      emptyCart.style.display = 'none';
+      cartItemsContainer.style.display = 'block';
+      summarySection.style.display = 'block';
+      cartItemsContainer.innerHTML = '';
+
+      cartData.forEach((item, index) => {
+        const itemElement = document.createElement('div');
+        itemElement.className = 'cart-item';
+        itemElement.innerHTML = `
+          <img src="${item.image}" alt="${item.name}">
+          <div class="item-details">
+            <div class="item-header">
+              <h3>${item.name}</h3>
+              <button class="remove-btn" onclick="removeItem(${item.id})">×</button>
+            </div>
+            <p class="item-period">Período: ${item.period}</p>
+            <div class="item-footer">
+              <div class="quantity-control">
+                <button class="qty-btn" onclick="decreaseQuantity(${item.id})">−</button>
+                <span class="quantity">${item.quantity}</span>
+                <button class="qty-btn" onclick="increaseQuantity(${item.id})">+</button>
+              </div>
+              <div class="item-price">R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}</div>
+            </div>
+          </div>
+        `;
+        cartItemsContainer.appendChild(itemElement);
+      });
+
+      const totalItems = cartData.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cartCount').textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'itens'}`;
+    }
+
+    function increaseQuantity(itemId) {
+      const item = cartData.find(i => i.id === itemId);
+      if (item) {
+        item.quantity++;
+        localStorage.setItem('cartData', JSON.stringify(cartData));
+        renderCart();
+        updateSummary();
+      }
+    }
+
+    function decreaseQuantity(itemId) {
+      const item = cartData.find(i => i.id === itemId);
+      if (item && item.quantity > 1) {
+        item.quantity--;
+        localStorage.setItem('cartData', JSON.stringify(cartData));
+        renderCart();
+        updateSummary();
+      }
+    }
+
+    function removeItem(itemId) {
+      if (confirm('Remover este item do carrinho?')) {
+        cartData = cartData.filter(item => item.id !== itemId);
+        localStorage.setItem('cartData', JSON.stringify(cartData));
+        renderCart();
+        updateSummary();
+      }
+    }
+
+    function updateSummary() {
+      const subtotal = cartData.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const deliveryFee = deliveryFees[selectedDelivery];
+      const discountAmount = (subtotal * promoDiscount) / 100;
+      const total = subtotal + deliveryFee - discountAmount;
+
+      document.getElementById('subtotal').textContent = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+      document.getElementById('deliveryFee').textContent = deliveryFee === 0 ? 'Grátis' : `R$ ${deliveryFee.toFixed(2).replace('.', ',')}`;
+      document.getElementById('total').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+
+      const discountRow = document.getElementById('discountRow');
+      if (promoDiscount > 0) {
+        discountRow.style.display = 'flex';
+        document.getElementById('discount').textContent = `- R$ ${discountAmount.toFixed(2).replace('.', ',')}`;
+      } else {
+        discountRow.style.display = 'none';
+      }
+    }
+
+    function checkout() {
+      if (cartData.length === 0) {
+        alert('Adicione itens ao carrinho antes de continuar.');
+        return;
+      }
+
+      const orderData = {
+        items: cartData,
+        delivery: selectedDelivery,
+        total: cartData.reduce((sum, item) => sum + (item.price * item.quantity), 0)
+      };
+
+      alert('🎉 Pedido realizado com sucesso!\n\nVocê receberá um e-mail com os detalhes do aluguel.');
+      console.log('Pedido:', orderData);
+
+      cartData = [];
+      localStorage.removeItem('cartData');
+      renderCart();
+      updateSummary();
+    }
+  </script>
+
+</body>
+</html>

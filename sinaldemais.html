@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adição de produtos</title>
+    <link rel="stylesheet" href="css/mais.css">
+</head>
+<body>
+    <div class="bottom-nav">
+  <div class="nav-items">
+    <div class="nav-item">
+      <img src="icons/home.svg" alt="Início" class="nav-icon">
+      <span>Início</span>
+    </div>
+    <div class="nav-item">
+      <img src="icons/catalog.svg" alt="Catálogo" class="nav-icon">
+      <span>Catálogo</span>
+    </div>
+    <button class="add-btn" id="openAddProduct">+</button>
+    <div class="nav-item">
+      <img src="icons/profile.svg" alt="Perfil" class="nav-icon">
+      <span>Perfil</span>
+    </div>
+    <div class="nav-item">
+      <img src="icons/settings.svg" alt="Config" class="nav-icon">
+      <span>Config</span>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Adição de Produto -->
+<div class="modal" id="addProductModal">
+  <div class="modal-content">
+    <button class="modal-close" id="closeAddProduct">&times;</button>
+    <h2 style="margin-bottom: 20px; color: #4a90e2;">Adicionar Produto</h2>
+
+    <form id="addProductForm">
+      <div class="form-group">
+        <label class="form-label">Nome do Produto</label>
+        <input type="text" class="form-input" placeholder="Ex: Muleta de Alumínio Ajustável" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Descrição</label>
+        <textarea class="form-input" placeholder="Ex: Leve, resistente e com regulagem de altura" rows="3" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Preço (R$)</label>
+        <input type="number" class="form-input" placeholder="Ex: 199.90" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Categoria</label>
+        <select class="form-input" required>
+          <option value="">Selecione</option>
+          <option value="mobilidade">Mobilidade</option>
+          <option value="reabilitacao">Reabilitação</option>
+          <option value="apoio">Apoio</option>
+          <option value="ortese">Órteses</option>
+          <option value="cama">Camas e Acessórios</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Imagem do Produto</label>
+        <input type="file" accept="image/*" class="form-input" required>
+      </div>
+
+      <button type="submit" class="btn">Salvar Produto</button>
+    </form>
+  </div>
+</div>
+
+<!-- Script de interação -->
+<script>
+  const openModal = document.getElementById('openAddProduct');
+  const closeModal = document.getElementById('closeAddProduct');
+  const modal = document.getElementById('addProductModal');
+  
+  openModal.addEventListener('click', () => {
+    modal.style.display = 'block';
+  });
+  
+  closeModal.addEventListener('click', () => {
+    modal.style.display = 'none';
+  });
+  
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) modal.style.display = 'none';
+  });
+  
+  document.getElementById('addProductForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Produto adicionado com sucesso!');
+    modal.style.display = 'none';
+    e.target.reset();
+  });
+</script>
+</body>
+</html><!-- Botão flutuante para abrir o modal -->
+

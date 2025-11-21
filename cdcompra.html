@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/equipamentos.css">
+    <title>TOOLSTEP</title>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="back-btn" onclick="goBack()">🠔</button>
+            <div class="header-title">Cadeira de Rodas</div>
+            <button class="heart-btn" onclick="toggleFavorite(this)">♡</button>
+        </div>
+
+        <div class="product-image-section">
+            <div class="product-image-main" id="mainImage"><img src="imagens/cadeiradeluxo.webp" alt="" height="240px"></div>
+            <div class="product-thumbnails">
+            </div>
+        </div>
+
+        <div class="product-details">
+            <h1 class="product-title">Cadeira de Rodas Premium</h1>
+            <div class="product-rating">
+                <div class="stars">★★★★★</div>
+                <span class="rating-text">(4.8) • 127 avaliações</span>
+            </div>
+            <p class="product-description">
+                Cadeira de rodas profissional com estrutura em alumínio, assentos acolchoados e apoios ajustáveis. 
+                Ideal para uso temporário durante recuperação ou necessidades especiais de mobilidade. 
+                Peso máximo suportado: 120kg.
+            </p>
+
+            <div class="rental-options">
+                <div class="rental-title">Parcele sem Juros</div>
+                
+                <div class="rental-option" onclick="selectRentalOption(this, 475, 'Mensal')">
+                    <div class="rental-period">4x</div>
+                    <div class="rental-price">R$ 572,00</div>
+                    <div class="rental-savings">Economize R$ 362,00!</div>
+                    <div class="rental-total">Total: R$ 572,00/mês</div>
+                </div>
+
+                <div class="rental-option" onclick="selectRentalOption(this, 209, 'Anual')">
+                    <div class="rental-period">10x</div>
+                    <div class="rental-price">R$ 209,00</div>
+                    <div class="rental-total">Total: R$ 209,00 (R$ 209,00/mês)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-section">
+            <div class="features-title">Características</div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💺</div>
+                    <div class="feature-name">Assento Acolchoado</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚖️</div>
+                    <div class="feature-name">Até 120kg</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <div class="feature-name">Rodas Giratórias</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📏</div>
+                    <div class="feature-name">Ajustável</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <div class="feature-name">Freios Seguros</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <div class="feature-name">Higienizada</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="delivery-info">
+            <div class="delivery-icon">🚚</div>
+            <div class="delivery-title">Entrega Gratuita</div>
+            <div class="delivery-subtitle">Entregamos em 24h na Grande São Paulo</div>
+        </div>
+
+        <div class="action-buttons">
+            <div class="price-section">
+                <div>
+                    <div class="current-price" id="currentPrice">R$ 572,00</div>
+                    <div class="original-price" id="originalPrice">R$ 647,50</div>
+                </div>
+                <div style="text-align: right; font-size: 12px; color: #666;">
+                    <div id="selectedPeriod">4 vezes</div>
+                    <div>Economize R$ 362</div>
+                </div>
+            </div>
+            <div class="buttons-row">
+                <button class="btn btn-secondary" onclick="addToCart()">
+                    🛒 Adicionar
+                </button>
+                <button class="btn btn-primary" onclick="rentNow()">
+                    Comprar agora
+                </button>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+    <div class="nav-items">
+        <div class="nav-item active" onclick="window.location.href='index.html'">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9,22 9,12 15,12 15,22"></polyline>
+            </svg>
+        </div>
+
+        <div class="nav-item" onclick="window.location.href='carrinho.html'">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+        </div>
+
+        <a href="sinaldemais.html"><button class="add-btn" onclick="showAddModal()">+</button></a>
+
+        <div class="nav-item" onclick="window.location.href='servicos.html'">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+        </div>
+
+        <div class="nav-item" onclick="window.location.href='login.html'">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+        </div>
+    </div>
+</nav>
+
+    <script>
+        let selectedPrice = 159;
+        let selectedPeriod = '1 mês';
+        let selectedType = 'Mensal';
+
+        function goBack() {
+            history.back();
+        }
+
+        function toggleFavorite(btn) {
+            btn.classList.toggle('liked');
+            btn.textContent = btn.classList.contains('liked') ? '❤️' : '♡';
+        }
+
+        function changeImage(thumbnail, icon) {
+            document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+            thumbnail.classList.add('active');
+            document.getElementById('mainImage').textContent = icon;
+        }
+
+        function selectRentalOption(option, price, type) {
+    document.querySelectorAll('.rental-option').forEach(o => o.classList.remove('selected'));
+    option.classList.add('selected');
+    
+    selectedPrice = price;
+    selectedType = type;
+    
+    const currentPriceEl = document.getElementById('currentPrice');
+    const originalPriceEl = document.getElementById('originalPrice');
+    const selectedPeriodEl = document.getElementById('selectedPeriod');
+    const economizeEl = originalPriceEl.parentElement.nextElementSibling?.querySelector('div:last-child');
+
+    const formatarPreco = (valor) => {
+        return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    };
+
+    currentPriceEl.textContent = formatarPreco(price);
+
+    if (type === 'Anual') {
+        originalPriceEl.style.display = 'none';
+        if (economizeEl) economizeEl.style.display = 'none';
+        selectedPeriodEl.textContent = '10 vezes';
+    } else if (type === 'Mensal') {
+        originalPriceEl.style.display = 'block';
+        if (economizeEl) economizeEl.style.display = 'block';
+        originalPriceEl.textContent = formatarPreco(647);
+        selectedPeriodEl.textContent = '4 vezes';
+    }
+}
+
+            const originalPrices = {
+                'Mensal': 209.90,
+                'Anual': 2590
+            };
+            
+            const periods = {
+                'Mensal': '1 vez',
+                'Anual': '10 vezes'
+            };
+
+        function addToCart() {
+        const product = {
+            id: Date.now(), // ID único
+            name: 'Cadeira de Rodas Premium',
+            image: 'imagens/cadeira.png',
+            price: selectedPrice,
+            period: selectedPeriod,
+            quantity: 1
+        };
+
+        // Recupera o carrinho atual do localStorage (ou cria um novo)
+        let cart = JSON.parse(localStorage.getItem('cartData')) || [];
+
+         // Verifica se o produto já está no carrinho
+        const existing = cart.find(item => item.name === product.name && item.period === product.period);
+            if (existing) {
+                existing.quantity += 1;
+            } else {    
+                cart.push(product);
+            }
+
+        // Salva novamente no localStorage
+        localStorage.setItem('cartData', JSON.stringify(cart));
+
+        // Feedback para o usuário
+        alert(`✅ ${product.name} (${product.period}) adicionado ao carrinho!`);
+        }
+
+
+        function rentNow() {
+            document.getElementById('successModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        function navigate(page) {
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            console.log(`Navegando para: ${page}`);
+        }
+
+        function showAddModal() {
+            alert('Funcionalidade para adicionar novo produto/serviço');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('successModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ToolStep</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -21,22 +21,12 @@
                     <path d="m21 21-4.35-4.35"></path>
                 </svg>
                 <input type="text" class="search-input" placeholder="Pesquise aqui">
-                <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
-                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                    <line x1="12" y1="19" x2="12" y2="23"></line>
-                    <line x1="8" y1="23" x2="16" y2="23"></line>
-                </svg>
-                <svg class="camera-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                    <circle cx="12" cy="13" r="4"></circle>
-                </svg>
             </div>
         </div>
 
 <section class="categories">
     <div class="category" onclick="window.location.href='cadeira.html'">
-        <div class="cadeiraderoda"><img src="imagens/cadeira.png" alt="" height="55px"></div>
+        <div class="cadeiraderoda"><img src="imagens/cadeiradeluxo.webp" alt="" height="55px"></div>
         <div class="category-name">CADEIRAS<br>DE RODAS</div>
     </div>
 
@@ -54,46 +44,52 @@
        <section class="products-section">
     <h2 class="section-title">Produtos Recomendados</h2>
     <section class="products-section" aria-label="Produtos Recomendados">
-        <h2 class="section-title">Produtos Recomendados</h2>
       
         <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Produtos recomendados">
-
-      
           <div id="carousel-viewport" class="carousel-viewport" tabindex="0">
             <div class="carousel-track">
-              <div class="product-card" onclick="window.location.href='cd1.html'">
-                <img src="imagens/cadeira.png" alt="Cadeira de Rodas" class="product-image">
+              <div class="product-card">
+                <img src="imagens/cadeiradeluxo.webp" alt="Cadeira de Rodas" class="product-image">
                 <div class="product-name">Cadeira de Rodas</div>
-                <div class="product-price">R$ 549,00</div>
+                <div class="product-price">R$ 2590,81</div>
                 <div class="product-buttons">
-                  <button class="btn btn-primary" onclick="event.stopPropagation(); addToCart('cadeira1')">ALUGAR</button>
-                  <button class="btn btn-secondary" onclick="event.stopPropagation(); compare('cadeira1')">COMPARAR</button>
+                  <a href="cadeira.html"><button class="btn btn-primary" onclick="event.stopPropagation(); addToCart('cadeira1')">ALUGAR</button></a>
+                  <a href="cdcompra.html"><button class="btn btn-secondary" onclick="event.stopPropagation(); compare('cadeira1')">COMPRAR</button></a>
                 </div>
               </div>
       
-              <div class="product-card" onclick="window.location.href='cd2.html'">
+              <div class="product-card">
                 <img src="imagens/andadortransparente.png" alt="Cadeira de Escritório" class="product-image">
                 <div class="product-name">Andador</div>
-                <div class="product-price">R$ 124,28</div>
+                <div class="product-price">R$ 142,00</div>
                 <div class="product-buttons">
-                  <button class="btn btn-primary" onclick="event.stopPropagation(); addToCart('cadeira2')">ALUGAR</button>
-                  <button class="btn btn-secondary" onclick="event.stopPropagation(); compare('cadeira2')">COMPARAR</button>
+                  <a href="andador.html"><button class="btn btn-primary" onclick="event.stopPropagation(); addToCart('cadeira2')">ALUGAR</button></a>
+                  <a href="andador.html"><button class="btn btn-secondary" onclick="event.stopPropagation(); compare('cadeira2')">COMPRAR</button></a>
                 </div>
               </div>
 
-              <div class="product-card" onclick="window.location.href='cd2.html'">
+              <div class="product-card">
                 <img src="imagens/muleta.jpeg" alt="Cadeira de Escritório" class="product-image">
                 <div class="product-name">Muleta</div>
                 <div class="product-price">R$ 79,40</div>
                 <div class="product-buttons">
-                  <button class="btn btn-primary" onclick="event.stopPropagation(); addToCart('cadeira2')">ALUGAR</button>
-                  <button class="btn btn-secondary" onclick="event.stopPropagation(); compare('cadeira2')">COMPARAR</button>
+                  <a href="muleta.html"><button class="btn btn-primary" onclick="event.stopPropagation(); addToCart('cadeira2')">ALUGAR</button></a>
+                  <a href="muleta.html"><button class="btn btn-secondary" onclick="event.stopPropagation(); compare('cadeira2')">COMPRAR</button></a>
+                </div>
+              </div>
+
+              <div class="product-card">
+                <img src="imagens/botaortopédica.jpg" alt="Cadeira de Escritório" class="product-image">
+                <div class="product-name">Bota Ortopédica</div>
+                <div class="product-price">R$ 214,20</div>
+                <div class="product-buttons">
+                  <a href="botaorto.html"><button class="btn btn-primary" onclick="event.stopPropagation(); addToCart('cadeira2')">ALUGAR</button></a>
+                  <a href="botaorto.html"><button class="btn btn-secondary" onclick="event.stopPropagation(); compare('cadeira2')">COMPRAR</button></a>
                 </div>
               </div>
       
             </div>
           </div>
-      
         </div>
       
               <div class="carousel-dots" aria-hidden="true"></div>
@@ -101,7 +97,7 @@
         <section class="delivery-banner">
             <div class="delivery-icon">💡</div>
             <div class="delivery-title">ENTREGA EM TODO BRASIL</div>
-            <div class="delivery-subtitle">Entregamos em todo Brasil!</div>
+            <div class="delivery-subtitle">Peça em qualquer lugar e chegaremos até você</div>
             <button class="delivery-btn" onclick="viewDelivery()">Ver Produtos com Entrega Rápida</button>
         </section>
 
@@ -133,7 +129,7 @@
             </svg>
         </div>
 
-        <div class="nav-item" onclick="window.location.href='perfil.html'">
+        <div class="nav-item" onclick="window.location.href='login.html'">
             <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                 <circle cx="12" cy="7" r="4"></circle>
@@ -141,6 +137,76 @@
         </div>
     </div>
 </nav>
+
+<script>
+  const produtos = [
+    {
+      nome: "Cadeira de Rodas",
+      preco: "R$ 549,00",
+      imagem: "imagens/cadeira.png",
+      link: "cadeira.html"
+    },
+    {
+      nome: "Andador",
+      preco: "R$ 124,28",
+      imagem: "imagens/andadortransparente.png",
+      link: "andador.html"
+    },
+    {
+      nome: "Muleta",
+      preco: "R$ 79,40",
+      imagem: "imagens/muleta.jpeg",
+      link: "muleta.html"
+    },
+    {
+      nome: "Bota Ortopédica",
+      preco: "R$ 79,40",
+      imagem: "imagens/botaortopédica.jpg",
+      link: "botaorto.html"
+    }
+  ];
+
+  const searchInput = document.querySelector('.search-input');
+
+  // Cria um contêiner para mostrar os resultados
+  const resultsContainer = document.createElement('div');
+  resultsContainer.classList.add('search-results');
+  document.querySelector('.search-container').appendChild(resultsContainer);
+
+  // Função de pesquisa
+  searchInput.addEventListener('input', function() {
+    const termo = this.value.toLowerCase().trim();
+    resultsContainer.innerHTML = ''; // Limpa resultados anteriores
+
+    if (termo === '') return;
+
+    const resultados = produtos.filter(prod =>
+      prod.nome.toLowerCase().includes(termo)
+    );
+
+    if (resultados.length === 0) {
+      resultsContainer.innerHTML = '<p>Nenhum produto encontrado.</p>';
+      return;
+    }
+
+    // Exibe os resultados
+    resultados.forEach(prod => {
+      const item = document.createElement('div');
+      item.classList.add('search-item');
+      item.innerHTML = `
+        <img src="${prod.imagem}" alt="${prod.nome}" width="50" height="50">
+        <div class="search-info">
+          <strong>${prod.nome}</strong><br>
+          <span>${prod.preco}</span>
+        </div>
+      `;
+      item.addEventListener('click', () => {
+        window.location.href = prod.link;
+      });
+      resultsContainer.appendChild(item);
+    });
+  });
+</script>
 
 </body>
 </html>
