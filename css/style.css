@@ -16,18 +16,18 @@ body {
     background: white;
     min-height: 100vh;
     position: relative;
-    overflow-x: hidden;   /* ✅ evita overflow lateral */
+    overflow-x: hidden;   
     overflow-y: visible;
 }
 
-/* HEADER — corrigido para eliminar bordas brancas */
+
 .header {
     background: linear-gradient(135deg, #6fa8dc, #4a90e2);
-    width: 100vw;                /* ✅ ocupa toda a largura da tela */
+    width: 100vw;                
     position: relative;
     left: 50%;
     right: 50%;
-    margin-left: -50vw;          /* ✅ remove o "recorte" do container */
+    margin-left: -50vw;          
     margin-right: -50vw;
     height: 200px;
     display: flex;
@@ -35,21 +35,21 @@ body {
     align-items: center;
     justify-content: center;
     color: white;
-    overflow: hidden;            /* ✅ evita artefatos visuais nas bordas */
+    overflow: hidden;            
     border: none;
     border-radius: 0;
 }
 
-/* NUVENS ajustadas */
+/* Nuvens */
 .clouds {
     position: absolute;
-    bottom: 0;                   /* ✅ garante que encoste perfeitamente no fundo */
+    bottom: 0;                   
     left: 0;
     right: 0;
     height: 40px;
     background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" fill="%23ffffff"/></svg>') no-repeat center;
     background-size: cover;
-    background-color: transparent; /* ✅ evita o fundo branco visível */
+    background-color: transparent; 
 }
 
 .status-bar {
@@ -981,18 +981,18 @@ max-width: 100%;
 }
 
 .search-results {
-  position: absolute;       /* mantém flutuando sobre outros elementos */
-  top: 100%;                /* posiciona logo abaixo da barra de pesquisa */
+  position: absolute;       
+  top: 100%;                
   left: 0;
-  right: 0;                 /* ocupa toda a largura da barra */
+  right: 0;                 
   background: #fff;
   border-radius: 10px;
   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   margin-top: 5px;
   z-index: 999;
   padding: 5px 0;
-  max-height: 300px;        /* limita altura para telas pequenas */
-  overflow-y: auto;         /* adiciona rolagem se houver muitos resultados */
+  max-height: 300px;        
+  overflow-y: auto;         
 }
 
 .search-item {

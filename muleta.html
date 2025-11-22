@@ -149,7 +149,7 @@
             </svg>
         </div>
 
-        <div class="nav-item" onclick="window.location.href='login.html'">
+        <div class="nav-item" onclick="window.location.href='perfil.html'">
             <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                 <circle cx="12" cy="7" r="4"></circle>
@@ -232,7 +232,7 @@
         localStorage.setItem('cartData', JSON.stringify(cart));
 
         // Feedback para o usuário
-        alert(`✅ ${product.name} (${product.period}) adicionado ao carrinho!`);
+        showAlert(`${product.name} (${product.period}) foi adicionado ao carrinho!`);
         }
 
 
@@ -260,6 +260,32 @@
                 modal.style.display = 'none';
             }
         }
+
+        function showAlert(message) {
+            document.getElementById("alertMessage").textContent = message;
+            document.getElementById("customAlert").style.display = "flex";
+        }
+
+        function closeAlert() {
+            document.getElementById("customAlert").style.display = "none";
+        }
+
+        function goToCart() {
+            window.location.href = "carrinho.html";
+        }
+
     </script>
+
+    <div id="customAlert" class="alert-overlay">
+        <div class="alert-box">
+            <div class="alert-icon">✅</div>
+            <div class="alert-message" id="alertMessage"></div>
+
+            <div class="alert-buttons">
+                <button class="alert-btn-secondary" onclick="closeAlert()">Continuar</button>
+                <button class="alert-btn-primary" onclick="goToCart()">Ir para o carrinho</button>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

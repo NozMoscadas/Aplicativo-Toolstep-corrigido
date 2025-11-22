@@ -46,7 +46,7 @@
             </svg>
         </div>
 
-        <div class="nav-item" onclick="window.location.href='login.html'">
+        <div class="nav-item" onclick="window.location.href='perfil.html'">
             <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                 <circle cx="12" cy="7" r="4"></circle>
@@ -133,13 +133,28 @@
     }
 
     function removeItem(itemId) {
-      if (confirm('Remover este item do carrinho?')) {
-        cartData = cartData.filter(item => item.id !== itemId);
-        localStorage.setItem('cartData', JSON.stringify(cartData));
-        renderCart();
-        updateSummary();
+
+  showCartAlert(
+    "Deseja remover este item do carrinho?",
+    "🗑️",
+    [
+      { label: "Cancelar", primary: false, action: closeCartAlert },
+      { 
+        label: "Remover", 
+        primary: true, 
+        action: () => {
+          cartData = cartData.filter(item => item.id !== itemId);
+          localStorage.setItem('cartData', JSON.stringify(cartData));
+          renderCart();
+          updateSummary();
+          closeCartAlert();
+        }
       }
-    }
+    ]
+  );
+
+}
+
 
     function updateSummary() {
       const subtotal = cartData.reduce((sum, item) => sum + (item.price * item.quantity), 0);
@@ -160,27 +175,89 @@
       }
     }
 
-    function checkout() {
-      if (cartData.length === 0) {
-        alert('Adicione itens ao carrinho antes de continuar.');
-        return;
-      }
+    function showCartAlert(message, icon, buttons) {
+  document.getElementById("cartAlertMessage").textContent = message;
+  document.getElementById("cartAlertIcon").textContent = icon;
 
-      const orderData = {
-        items: cartData,
-        delivery: selectedDelivery,
-        total: cartData.reduce((sum, item) => sum + (item.price * item.quantity), 0)
-      };
+  const btnContainer = document.getElementById("cartAlertButtons");
+  btnContainer.innerHTML = "";
 
-      alert('🎉 Pedido realizado com sucesso!\n\nVocê receberá um e-mail com os detalhes do aluguel.');
-      console.log('Pedido:', orderData);
+  buttons.forEach(btn => {
+    const b = document.createElement("button");
+    b.textContent = btn.label;
+    b.className = btn.primary ? "alert-btn-primary" : "alert-btn-secondary";
+    b.onclick = btn.action;
+    btnContainer.appendChild(b);
+  });
 
-      cartData = [];
-      localStorage.removeItem('cartData');
-      renderCart();
-      updateSummary();
-    }
+  document.getElementById("cartAlert").style.display = "flex";
+}
+
+function closeCartAlert() {
+  document.getElementById("cartAlert").style.display = "none";
+}
+
+showCartAlert(
+  "Pedido realizado com sucesso!",
+  "🎉",
+  [
+    { label: "Fechar", primary: false, action: () => { 
+        closeCartAlert();
+        window.location.href = 'index.html';
+    }},
+    { label: "Ver pedidos", primary: true, action: () => {
+        closeCartAlert();
+        window.location.href = 'pedidos.html';
+    }}
+  ]
+);
+
+function checkout() {
+
+  if (cartData.length === 0) {
+    showCartAlert(
+      "Seu carrinho está vazio!",
+      "🛒",
+      [{ label: "Voltar", primary: true, action: closeCartAlert }]
+    );
+    return;
+  }
+
+  const orderData = {
+    items: cartData,
+    delivery: selectedDelivery,
+    total: cartData.reduce((sum, item) => sum + (item.price * item.quantity), 0)
+  };
+
+  console.log("Pedido:", orderData);
+
+  // limpa carrinho
+  cartData = [];
+  localStorage.removeItem("cartData");
+  renderCart();
+  updateSummary();
+
+  showCartAlert(
+    "Pedido realizado com sucesso!",
+    "",
+    [
+      { label: "Início", primary: false, action: () => window.location.href = "index.html" },
+      { label: "Ver pedidos", primary: true, action: () => window.location.href = "carrinho.html" }
+    ]
+  );
+}
+
   </script>
+
+    <!-- ALERTA PERSONALIZADO DO CARRINHO -->
+  <div id="cartAlert" class="alert-overlay">
+    <div class="alert-box">
+      <div class="alert-icon" id="cartAlertIcon">⚠️</div>
+      <div class="alert-message" id="cartAlertMessage"></div>
+
+      <div class="alert-buttons" id="cartAlertButtons"></div>
+    </div>
+</div>
 
 </body>
 </html>
