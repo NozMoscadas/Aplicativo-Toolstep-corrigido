@@ -111,15 +111,19 @@ async function handleSignup() {
         await setDoc(doc(db, "usuarios", user.uid), userData);
 
         showLoading(false);
-        showSuccess("Conta criada com sucesso! Redirecionando...");
 
-        console.log("✅ Usuário salvo no Firebase:", userData);
+        showAlert(
+            "Conta criada!",
+            "Seu cadastro foi concluído com sucesso.",
+            "✅",
+            [
+                {
+                    label: "Ir para o login",
+                    action: () => window.location.href = "login.html"
+                }
+            ]
+        );
 
-        // Simula redirecionamento
-        setTimeout(() => {
-            // window.location.href = "login.html";
-            alert("Usuário criado com sucesso! Vá para o login.");
-        }, 2000);
 
     } catch (error) {
         showLoading(false);
@@ -232,3 +236,34 @@ function showLoading(show) {
         spinner.style.display = 'none';
     }
 }
+
+// === ALERT PERSONALIZADO ===
+window.showAlert = function(title, message, icon = "⚠️", buttons = []) {
+    const overlay = document.getElementById("customAlertOverlay");
+    const alertIcon = document.getElementById("customAlertIcon");
+    const alertTitle = document.getElementById("customAlertTitle");
+    const alertMessage = document.getElementById("customAlertMessage");
+    const alertButtons = document.getElementById("customAlertButtons");
+
+    alertIcon.textContent = icon;
+    alertTitle.textContent = title;
+    alertMessage.textContent = message;
+
+    alertButtons.innerHTML = "";
+
+    buttons.forEach(btn => {
+        const b = document.createElement("button");
+        b.textContent = btn.label;
+        b.onclick = () => {
+            if (btn.action) btn.action();
+            closeAlert();
+        };
+        alertButtons.appendChild(b);
+    });
+
+    overlay.classList.remove("hidden");
+};
+
+window.closeAlert = function() {
+    document.getElementById("customAlertOverlay").classList.add("hidden");
+};

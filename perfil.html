@@ -209,6 +209,16 @@
     </div>
 </nav>
 
+<!-- Alert perfil-->
+<div id="cartAlert" class="alert-overlay">
+  <div class="alert-box">
+    <div class="alert-icon" id="cartAlertIcon"></div>
+    <div class="alert-message" id="cartAlertMessage"></div>
+    <div class="alert-buttons" id="cartAlertButtons"></div>
+  </div>
+</div>
+
+
   <!-- FIREBASE E LÓGICA -->
   <script type="module">
 
@@ -346,16 +356,69 @@
 
       document.getElementById("fotoPerfil").src = novaFotoURL + "?v=" + Date.now();
 
-      alert("Perfil atualizado!");
-      closeModal();
+      closeModal(); // fecha o modal primeiro!
+
+showCartAlert(
+  "Perfil atualizado com sucesso!",
+  "✅",
+  [
+    {
+      label: "Fechar",
+      action: () => {
+        closeCartAlert();
+      },
+      primary: true
+    }
+  ]
+);
+
+
     };
 
-    /* --- LOGOUT --- */
     window.logoutUser = () => {
-      signOut(auth).then(() => {
-        window.location.href = "login.html";
-      });
-    };
+  showCartAlert(
+    "Deseja realmente sair da sua conta?",
+    "",
+    [
+      {
+        label: "Cancelar",
+        action: closeCartAlert,
+        primary: false
+      },
+      {
+        label: "Sair",
+        action: () => {
+          signOut(auth).then(() => {
+            window.location.href = "login.html";
+          });
+        },
+        primary: true
+      }
+    ]
+  );
+};
+
+    function showCartAlert(message, icon, buttons) {
+  document.getElementById("cartAlertMessage").textContent = message;
+  document.getElementById("cartAlertIcon").textContent = icon;
+
+  const btnContainer = document.getElementById("cartAlertButtons");
+  btnContainer.innerHTML = "";
+
+  buttons.forEach(btn => {
+    const b = document.createElement("button");
+    b.textContent = btn.label;
+    b.className = btn.primary ? "alert-btn-primary" : "alert-btn-secondary";
+    b.onclick = btn.action;
+    btnContainer.appendChild(b);
+  });
+
+  document.getElementById("cartAlert").style.display = "flex";
+}
+
+function closeCartAlert() {
+  document.getElementById("cartAlert").style.display = "none";
+}
 
   </script>
 

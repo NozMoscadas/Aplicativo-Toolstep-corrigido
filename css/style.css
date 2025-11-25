@@ -1020,3 +1020,58 @@ max-width: 100%;
 .search-container {
   position: relative;
 }
+
+.alert-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.alert-box {
+    background: #fff;
+    padding: 25px;
+    width: 300px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    animation: fadeIn .25s ease-in-out;
+}
+
+.alert-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.alert-buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.alert-btn-primary,
+.alert-btn-secondary {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+}
+
+.alert-btn-primary {
+    background: #007bff;
+    color: white;
+}
+
+.alert-btn-secondary {
+    background: #e5e5e5;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
