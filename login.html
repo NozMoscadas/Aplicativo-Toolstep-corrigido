@@ -1,171 +1,167 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-
-    <!-- 🔥 Configuração Firebase -->
-    <script type="module" src="firebaseConfig.js"></script>
-
-    <!-- 🎨 Estilos -->
-    <link rel="stylesheet" href="css/login.css">
-</head>
-<body>
-    <div class="container">
-        <!-- HEADER -->
-        <div class="header">
-            <div class="logo">
-                <img src="imagens/logo.png" alt="Logo ToolStep" width="250" height="250">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Login</title>
+        <script type="module" src="firebaseConfig.js"></script>
+        <link rel="stylesheet" href="css/login.css">
+    </head>
+    <body>
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <div class="logo">
+                    <img src="imagens/logo.png" alt="Logo ToolStep" width="250" height="250">
+                </div>
+                <div class="brand-name"></div>
+                <div class="brand-subtitle"></div>
+                <div class="clouds"></div>
             </div>
-            <div class="brand-name"></div>
-            <div class="brand-subtitle"></div>
-            <div class="clouds"></div>
-        </div>
 
-        <!-- LOGIN -->
-        <div class="login-section">
-            <div class="login-card">
-                <h1 class="login-title">Entrar</h1>
-                <p class="login-subtitle">Acesse sua conta para continuar</p>
+            <!-- Login -->
+            <div class="login-section">
+                <div class="login-card">
+                    <h1 class="login-title">Entrar</h1>
+                    <p class="login-subtitle">Acesse sua conta para continuar</p>
 
-                <div class="error-message" id="errorMessage"></div>
-                <div class="success-message" id="successMessage"></div>
+                    <div class="error-message" id="errorMessage"></div>
+                    <div class="success-message" id="successMessage"></div>
 
-                <form id="loginForm">
-                    <div class="form-group">
-                        <label class="form-label" for="email">Email</label>
-                        <input 
-                            type="email" 
-                            id="email" 
-                            class="form-input" 
-                            placeholder="Digite seu email"
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="password">Senha</label>
-                        <div style="position: relative;">
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email</label>
                             <input 
-                                type="password" 
-                                id="password" 
+                                type="email" 
+                                id="email" 
                                 class="form-input" 
-                                placeholder="Digite sua senha"
+                                placeholder="Digite seu email"
                                 required
                             >
-                            <button type="button" class="password-toggle" id="togglePassword">
-                                Mostrar
-                            </button>
                         </div>
-                    </div>
 
-                    <div class="forgot-password">
-                        <a href="#" id="forgotPassword">Esqueceu a senha?</a>
-                    </div>
+                        <div class="form-group">
+                            <label class="form-label" for="password">Senha</label>
+                            <div style="position: relative;">
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    class="form-input" 
+                                    placeholder="Digite sua senha"
+                                    required
+                                >
+                                <button type="button" class="password-toggle" id="togglePassword">
+                                    Mostrar
+                                </button>
+                            </div>
+                        </div>
 
-                    <button type="submit" class="login-btn" id="loginBtn">
-                        <span id="loginText">Entrar</span>
-                        <div class="spinner" id="spinner"></div>
-                    </button>
-                </form>
+                        <div class="forgot-password">
+                            <a href="#" id="forgotPassword">Esqueceu a senha?</a>
+                        </div>
 
-                <div class="divider">
-                    <span>Não tem uma conta? <a href="cadastro.html" id="signupLink">Cadastre-se</a></span>
-                </div>  
+                        <button type="submit" class="login-btn" id="loginBtn">
+                            <span id="loginText">Entrar</span>
+                            <div class="spinner" id="spinner"></div>
+                        </button>
+                    </form>
+
+                    <div class="divider">
+                        <span>Não tem uma conta? <a href="cadastro.html" id="signupLink">Cadastre-se</a></span>
+                    </div>  
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-- NAVBAR -->
-    <nav class="bottom-nav">
-        <div class="nav-items">
-            <div class="nav-item active" onclick="window.location.href='index.html'">
-                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                    <polyline points="9,22 9,12 15,12 15,22"></polyline>
-                </svg>
+        <!-- Navbar -->
+        <nav class="bottom-nav">
+            <div class="nav-items">
+                <div class="nav-item active" onclick="window.location.href='index.html'">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9,22 9,12 15,12 15,22"></polyline>
+                    </svg>
+                </div>
+
+                <div class="nav-item" onclick="window.location.href='carrinho.html'">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                </div>
+
+                <div class="nav-item" onclick="window.location.href='servicos.html'">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </div>
             </div>
+        </nav>
 
-            <div class="nav-item" onclick="window.location.href='carrinho.html'">
-                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                    <circle cx="9" cy="21" r="1"></circle>
-                    <circle cx="20" cy="21" r="1"></circle>
-                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                </svg>
-            </div>
+        <!-- Script do login com Firebase -->
+        <script type="module">
+            import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+            import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 
-            <div class="nav-item" onclick="window.location.href='servicos.html'">
-                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="9" cy="7" r="4"></circle>
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
-            </div>
-        </div>
-    </nav>
+            const firebaseConfig = {
+                apiKey: "AIzaSyChy3uKGdCdtg0OaWkL9V5n5Wz3vvX5hDI",
+                authDomain: "toolstep-363f1.firebaseapp.com",
+                databaseURL: "https://toolstep-363f1-default-rtdb.firebaseio.com",
+                projectId: "toolstep-363f1",
+                storageBucket: "toolstep-363f1.firebasestorage.app",
+                messagingSenderId: "325176028307",
+                appId: "1:325176028307:web:52339f21b7ba7bfe56b166",
+                measurementId: "G-5JQ3FLLGF5"
+            };
 
-    <!-- 🔥 SCRIPT FIREBASE LOGIN -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyChy3uKGdCdtg0OaWkL9V5n5Wz3vvX5hDI",
-            authDomain: "toolstep-363f1.firebaseapp.com",
-            databaseURL: "https://toolstep-363f1-default-rtdb.firebaseio.com",
-            projectId: "toolstep-363f1",
-            storageBucket: "toolstep-363f1.firebasestorage.app",
-            messagingSenderId: "325176028307",
-            appId: "1:325176028307:web:52339f21b7ba7bfe56b166",
-            measurementId: "G-5JQ3FLLGF5"
-        };
+            // Login
+            document.addEventListener("DOMContentLoaded", () => {
+                const form = document.getElementById("loginForm");
+                const emailInput = document.getElementById("email");
+                const passwordInput = document.getElementById("password");
+                const errorMessage = document.getElementById("errorMessage");
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
+                form.addEventListener("submit", async (e) => {
+                    e.preventDefault();
 
-        // Login
-        document.addEventListener("DOMContentLoaded", () => {
-            const form = document.getElementById("loginForm");
-            const emailInput = document.getElementById("email");
-            const passwordInput = document.getElementById("password");
-            const errorMessage = document.getElementById("errorMessage");
+                    const email = emailInput.value.trim();
+                    const password = passwordInput.value.trim();
 
-            form.addEventListener("submit", async (e) => {
-                e.preventDefault();
-
-                const email = emailInput.value.trim();
-                const password = passwordInput.value.trim();
-
-                if (!email || !password) {
-                    errorMessage.textContent = "Preencha todos os campos.";
-                    errorMessage.style.color = "red";
-                    return;
-                }
-
-                try {
-                    await signInWithEmailAndPassword(auth, email, password);
-                    errorMessage.style.color = "green";
-                    errorMessage.textContent = "Login realizado com sucesso!";
-                    setTimeout(() => (window.location.href = "perfil.html"), 1000);
-                } catch (error) {
-                    errorMessage.style.color = "red";
-                    switch (error.code) {
-                        case "auth/invalid-credential":
-                        case "auth/user-not-found":
-                        case "auth/wrong-password":
-                            errorMessage.textContent = "Email ou senha incorretos.";
-                            break;
-                        case "auth/too-many-requests":
-                            errorMessage.textContent = "Muitas tentativas. Tente novamente mais tarde.";
-                            break;
-                        default:
-                            errorMessage.textContent = "Erro ao fazer login. Tente novamente.";
+                    if (!email || !password) {
+                        errorMessage.textContent = "Preencha todos os campos.";
+                        errorMessage.style.color = "red";
+                        return;
                     }
-                }
+
+                    try {
+                        await signInWithEmailAndPassword(auth, email, password);
+                        errorMessage.style.color = "green";
+                        errorMessage.textContent = "Login realizado com sucesso!";
+                        setTimeout(() => (window.location.href = "perfil.html"), 1000);
+                    } catch (error) {
+                        errorMessage.style.color = "red";
+                        switch (error.code) {
+                            case "auth/invalid-credential":
+                            case "auth/user-not-found":
+                            case "auth/wrong-password":
+                                errorMessage.textContent = "Email ou senha incorretos.";
+                                break;
+                            case "auth/too-many-requests":
+                                errorMessage.textContent = "Muitas tentativas. Tente novamente mais tarde.";
+                                break;
+                            default:
+                                errorMessage.textContent = "Erro ao fazer login. Tente novamente.";
+                        }
+                    }
+                });
             });
-        });
-    </script>
-</body>
+        </script>
+    </body>
 </html>

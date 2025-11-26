@@ -189,7 +189,7 @@
 
         function addToCart() {
         const product = {
-            id: Date.now(), // ID único
+            id: Date.now(), 
             name: 'Bota Ortopédica Premium',
             image: 'imagens/botaortopédica.jpg',
             price: selectedPrice,
@@ -197,7 +197,7 @@
             quantity: 1
         };
 
-        // Recupera o carrinho atual do localStorage (ou cria um novo)
+        // Recupera o carrinho atual do localStorage 
         let cart = JSON.parse(localStorage.getItem('cartData')) || [];
 
          // Verifica se o produto já está no carrinho

@@ -168,7 +168,7 @@
 
   const searchInput = document.querySelector('.search-input');
 
-  // Cria um contêiner para mostrar os resultados
+  // Mostra os Resultados
   const resultsContainer = document.createElement('div');
   resultsContainer.classList.add('search-results');
   document.querySelector('.search-container').appendChild(resultsContainer);
@@ -176,7 +176,7 @@
   // Função de pesquisa
   searchInput.addEventListener('input', function() {
     const termo = this.value.toLowerCase().trim();
-    resultsContainer.innerHTML = ''; // Limpa resultados anteriores
+    resultsContainer.innerHTML = ''; // Limpa os anteriores
 
     if (termo === '') return;
 

@@ -26,7 +26,7 @@ const firebaseConfig = {
     measurementId: "G-5JQ3FLLGF5"
 };
 
-// Inicializa Firebase
+// Inicializa o Firebase
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -45,7 +45,7 @@ function initializeAccountTypeSelector() {
     });
 }
 
-// Atualiza campos condicionais
+// Atualiza os campos 
 function updateConditionalFields() {
     const userFields = document.getElementById('userFields');
     const doctorFields = document.getElementById('doctorFields');
@@ -98,16 +98,16 @@ async function handleSignup() {
 
     // Dados específicos
     const userData = collectUserData();
-    if (!userData) return; // já mostra erro se faltar campo
+    if (!userData) return; // Mostra erro se faltar campo
 
     try {
         showLoading(true);
 
-        // 🔹 Cria o usuário no Firebase Authentication
+        // Cria o usuário no Firebase Authentication
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
         const user = userCredential.user;
 
-        // 🔹 Salva dados extras no Firestore
+        // Salva dados extras no Firestore
         await setDoc(doc(db, "usuarios", user.uid), userData);
 
         showLoading(false);
@@ -164,7 +164,7 @@ function collectUserData() {
     }
 }
 
-// Funções auxiliares (máscaras, validações e UI)
+// Funções auxiliares 
 function isValidEmail(email) {
     const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return regex.test(email);
@@ -237,7 +237,7 @@ function showLoading(show) {
     }
 }
 
-// === ALERT PERSONALIZADO ===
+// === Alert Personalizado ===
 window.showAlert = function(title, message, icon = "⚠️", buttons = []) {
     const overlay = document.getElementById("customAlertOverlay");
     const alertIcon = document.getElementById("customAlertIcon");

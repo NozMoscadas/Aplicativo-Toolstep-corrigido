@@ -231,7 +231,7 @@ function checkout() {
 
   console.log("Pedido:", orderData);
 
-  // limpa carrinho
+  // limpa o carrinho
   cartData = [];
   localStorage.removeItem("cartData");
   renderCart();
@@ -249,7 +249,7 @@ function checkout() {
 
   </script>
 
-    <!-- ALERTA PERSONALIZADO DO CARRINHO -->
+    <!-- Alert Personalizado -->
   <div id="cartAlert" class="alert-overlay">
     <div class="alert-box">
       <div class="alert-icon" id="cartAlertIcon">⚠️</div>

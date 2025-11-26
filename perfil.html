@@ -1,61 +1,86 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <link rel="stylesheet" href="css/style.css">
   <title>Minha Conta</title>
 
+ 
   <style>
-  .avatar img {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    object-fit: cover;
-    cursor: pointer;
-  }
+    body { visibility: hidden; }
 
-  body {
-    overflow-y: auto !important;
-  }
+    .avatar img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      cursor: pointer;
+    }
 
-  .modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.5);
-    display: none;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    z-index: 9999;
-  }
+    body {
+      overflow-y: auto !important;
+    }
 
-  .modal-content {
-    background: white;
-    padding: 20px;
-    width: 100%;
-    max-width: 500px;
-    max-height: 90vh;
-    overflow-y: auto;
-    border-radius: 10px;
-    animation: fadeIn 0.3s ease;
-  }
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 9999;
+    }
 
-  @keyframes fadeIn {
-    from { transform: scale(0.9); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
-  }
+    .modal-content {
+      background: white;
+      padding: 20px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 10px;
+      animation: fadeIn 0.3s ease;
+    }
 
-  .modal-close {
-    float: right;
-    background: none;
-    border: none;
-    font-size: 24px;
-    cursor: pointer;
-  }
+    @keyframes fadeIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-close {
+      float: right;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+
+    .alert-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(0,0,0,0.35);
+      justify-content: center;
+      align-items: center;
+    }
+    .alert-box {
+      background: white;
+      padding: 18px;
+      border-radius: 8px;
+      max-width: 90%;
+      width: 400px;
+      text-align: center;
+    }
+    .alert-buttons { margin-top: 12px; display:flex; gap:8px; justify-content:center; }
+    .alert-btn-primary { background:#0b84ff; color:white; padding:8px 14px; border-radius:6px; border: none; cursor:pointer; }
+    .alert-btn-secondary { background:#eee; color:#333; padding:8px 14px; border-radius:6px; border: none; cursor:pointer; }
   </style>
 </head>
 
@@ -95,12 +120,12 @@
       <button class="logout-btn" onclick="logoutUser()">Sair da Conta</button>
     </div>
 
-    <!-- MODAL -->
-    <div class="modal" id="editModal">
-      <div class="modal-content">
-        <button class="modal-close" onclick="closeModal()">&times;</button>
+    <!-- Editar Perfil -->
+    <div class="modal" id="editModal" aria-hidden="true">
+      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="editProfileTitle">
+        <button class="modal-close" onclick="closeModal()" aria-label="Fechar">&times;</button>
 
-        <h3 style="margin-bottom:20px;">Editar Perfil</h3>
+        <h3 id="editProfileTitle" style="margin-bottom:20px;">Editar Perfil</h3>
 
         <div class="form-group">
           <label class="form-label">Nome</label>
@@ -210,7 +235,7 @@
 </nav>
 
 <!-- Alert perfil-->
-<div id="cartAlert" class="alert-overlay">
+<div id="cartAlert" class="alert-overlay" role="dialog" aria-modal="true">
   <div class="alert-box">
     <div class="alert-icon" id="cartAlertIcon"></div>
     <div class="alert-message" id="cartAlertMessage"></div>
@@ -218,18 +243,14 @@
   </div>
 </div>
 
-
-  <!-- FIREBASE E LÓGICA -->
   <script type="module">
 
-    /* --- IMPORTS --- */
-
+    /* --- Importação --- */
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
-    /* --- CONFIG FIREBASE --- */
-
+    /* --- Informações do Firebase --- */
     const firebaseConfig = {
       apiKey: "AIzaSyChy3uKGdCdtg0OaWkL9V5n5Wz3vvX5hDI",
       authDomain: "toolstep-363f1.firebaseapp.com",
@@ -245,180 +266,240 @@
 
     console.log("🔥 Aguardando login…");
 
-    /* --- CARREGAR DADOS DO USUÁRIO --- */
-
-    onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        window.location.href = "login.html";
-        return;
+    window.openEditModal = function () {
+      const m = document.getElementById("editModal");
+      if (m) {
+        m.style.display = "flex";
+        m.setAttribute("aria-hidden", "false");
       }
+    };
 
-      const userDocRef = doc(db, "usuarios", user.uid);
-      let resultado = await getDoc(userDocRef);
-
-      if (!resultado.exists()) {
-        await setDoc(userDocRef, {
-          nome: user.displayName || "Usuário",
-          email: user.email,
-          telefone: "",
-          cpf: "",
-          endereco: "",
-          numero: "",
-          complemento: "",
-          bairro: "",
-          cidade: "",
-          estado: "",
-          cep: "",
-          dataNascimento: "",
-          fotoURL: ""
-        });
-        window.location.reload();
-        return;
+    window.closeModal = function () {
+      const m = document.getElementById("editModal");
+      if (m) {
+        m.style.display = "none";
+        m.setAttribute("aria-hidden", "true");
       }
+    };
 
-      const dados = resultado.data();
+    function showCartAlert(message, icon, buttons) {
+      document.getElementById("cartAlertMessage").textContent = message;
+      document.getElementById("cartAlertIcon").textContent = icon;
 
-      document.getElementById("user-name").textContent  = dados.nome;
-      document.getElementById("user-email").textContent = dados.email;
+      const btnContainer = document.getElementById("cartAlertButtons");
+      btnContainer.innerHTML = "";
 
-      if (dados.fotoURL) {
-        document.getElementById("fotoPerfil").src = dados.fotoURL;
-      }
+      buttons.forEach(btn => {
+        const b = document.createElement("button");
+        b.textContent = btn.label;
+        b.className = btn.primary ? "alert-btn-primary" : "alert-btn-secondary";
+        b.onclick = btn.action;
+        btnContainer.appendChild(b);
+      });
 
-      document.getElementById("userName").value  = dados.nome || "";
-      document.getElementById("userEmail").value = dados.email || "";
-      document.getElementById("userPhone").value = dados.telefone || "";
-      document.getElementById("userCPF").value = dados.cpf || "";
-      document.getElementById("userEndereco").value = dados.endereco || "";
-      document.getElementById("userNumero").value = dados.numero || "";
-      document.getElementById("userComplemento").value = dados.complemento || "";
-      document.getElementById("userBairro").value = dados.bairro || "";
-      document.getElementById("userCidade").value = dados.cidade || "";
-      document.getElementById("userEstado").value = dados.estado || "";
-      document.getElementById("userCEP").value = dados.cep || "";
-      document.getElementById("userDataNascimento").value = dados.dataNascimento || "";
-    });
+      const overlay = document.getElementById("cartAlert");
+      overlay.style.display = "flex";
+    }
 
-    /* --- UPLOAD DE FOTO (CLOUDINARY) --- */
+    function closeCartAlert() {
+      const overlay = document.getElementById("cartAlert");
+      overlay.style.display = "none";
+    }
+
+    window.showCartAlert = showCartAlert;
+    window.closeCartAlert = closeCartAlert;
+
+    /* --- Upload das Fotos (CloudNary) --- */
     async function uploadFoto() {
       const arquivo = document.getElementById("inputFoto").files[0];
       if (!arquivo) return null;
 
-      const formData = new FormData();
-      formData.append("file", arquivo);
-      formData.append("upload_preset", "Carregar Imagens");
+      try {
+        const formData = new FormData();
+        formData.append("file", arquivo);
+        formData.append("upload_preset", "Carregar Imagens");
 
-      const resposta = await fetch(
-        "https://api.cloudinary.com/v1_1/dfxuu9ybd/image/upload",
-        { method: "POST", body: formData }
-      );
+        const resposta = await fetch(
+          "https://api.cloudinary.com/v1_1/dfxuu9ybd/image/upload",
+          { method: "POST", body: formData }
+        );
 
-      const data = await resposta.json();
-      return data.secure_url || null;
+        const data = await resposta.json();
+        return data.secure_url || null;
+      } catch (err) {
+        console.error("Erro upload foto:", err);
+        return null;
+      }
     }
 
-    /* --- MODAL --- */
-    window.openEditModal = () => {
-      document.getElementById("editModal").style.display = "flex";
-    };
-    window.closeModal = () => {
-      document.getElementById("editModal").style.display = "none";
-    };
+    /* --- Carrega os dados do usuário --- */
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.replace("login.html");
+        return;
+      }
 
-    /* --- SALVAR PERFIL --- */
+      document.body.style.visibility = "visible";
+
+      try {
+        const userDocRef = doc(db, "usuarios", user.uid);
+        let resultado = await getDoc(userDocRef);
+
+        if (!resultado.exists()) {
+          await setDoc(userDocRef, {
+            nome: user.displayName || "Usuário",
+            email: user.email,
+            telefone: "",
+            cpf: "",
+            endereco: "",
+            numero: "",
+            complemento: "",
+            bairro: "",
+            cidade: "",
+            estado: "",
+            cep: "",
+            dataNascimento: "",
+            fotoURL: ""
+          });
+
+          window.location.reload();
+          return;
+        }
+
+        const dados = resultado.data();
+
+        document.getElementById("user-name").textContent  = dados.nome || "Usuário";
+        document.getElementById("user-email").textContent = dados.email || "";
+
+        if (dados.fotoURL) {
+          document.getElementById("fotoPerfil").src = dados.fotoURL;
+        } else {
+          document.getElementById("fotoPerfil").src = "imagens/default-avatar.png"; 
+        }
+
+        // Preenche campos do editar perfil
+        document.getElementById("userName").value  = dados.nome || "";
+        document.getElementById("userEmail").value = dados.email || "";
+        document.getElementById("userPhone").value = dados.telefone || "";
+        document.getElementById("userCPF").value = dados.cpf || "";
+        document.getElementById("userEndereco").value = dados.endereco || "";
+        document.getElementById("userNumero").value = dados.numero || "";
+        document.getElementById("userComplemento").value = dados.complemento || "";
+        document.getElementById("userBairro").value = dados.bairro || "";
+        document.getElementById("userCidade").value = dados.cidade || "";
+        document.getElementById("userEstado").value = dados.estado || "";
+        document.getElementById("userCEP").value = dados.cep || "";
+        document.getElementById("userDataNascimento").value = dados.dataNascimento || "";
+
+      } catch (err) {
+        console.error("Erro ao carregar dados do usuário:", err);
+        document.body.style.visibility = "visible";
+      }
+    });
+
+    function previewFoto() {
+      const input = document.getElementById("inputFoto");
+      const arquivo = input.files[0];
+      if (!arquivo) return;
+
+      const url = URL.createObjectURL(arquivo);
+      const img = document.getElementById("fotoPerfil");
+      img.src = url;
+
+      
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+      };
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const inputFoto = document.getElementById("inputFoto");
+      if (inputFoto) inputFoto.addEventListener("change", previewFoto);
+    });
+
+    /* --- Salvar perfil --- */
     window.saveProfile = async function () {
       const user = auth.currentUser;
-      if (!user) return;
+      if (!user) return showCartAlert("Erro: usuário não autenticado.", "", [{ label: "Fechar", action: closeCartAlert, primary: true }]);
 
       const userDocRef = doc(db, "usuarios", user.uid);
 
+      
       let novaFotoURL = await uploadFoto();
+
+      
       if (!novaFotoURL) {
-        const dadosAtuais = (await getDoc(userDocRef)).data();
-        novaFotoURL = dadosAtuais.fotoURL || "";
+        try {
+          const dadosAtuais = (await getDoc(userDocRef)).data();
+          novaFotoURL = dadosAtuais?.fotoURL || "";
+        } catch (err) {
+          novaFotoURL = "";
+        }
       }
 
-      await updateDoc(userDocRef, {
-        nome: document.getElementById("userName").value,
-        email: document.getElementById("userEmail").value,
-        telefone: document.getElementById("userPhone").value,
-        cpf: document.getElementById("userCPF").value,
-        endereco: document.getElementById("userEndereco").value,
-        numero: document.getElementById("userNumero").value,
-        complemento: document.getElementById("userComplemento").value,
-        bairro: document.getElementById("userBairro").value,
-        cidade: document.getElementById("userCidade").value,
-        estado: document.getElementById("userEstado").value,
-        cep: document.getElementById("userCEP").value,
-        dataNascimento: document.getElementById("userDataNascimento").value,
-        fotoURL: novaFotoURL
-      });
+      try {
+        await updateDoc(userDocRef, {
+          nome: document.getElementById("userName").value,
+          email: document.getElementById("userEmail").value,
+          telefone: document.getElementById("userPhone").value,
+          cpf: document.getElementById("userCPF").value,
+          endereco: document.getElementById("userEndereco").value,
+          numero: document.getElementById("userNumero").value,
+          complemento: document.getElementById("userComplemento").value,
+          bairro: document.getElementById("userBairro").value,
+          cidade: document.getElementById("userCidade").value,
+          estado: document.getElementById("userEstado").value,
+          cep: document.getElementById("userCEP").value,
+          dataNascimento: document.getElementById("userDataNascimento").value,
+          fotoURL: novaFotoURL
+        });
 
-      document.getElementById("fotoPerfil").src = novaFotoURL + "?v=" + Date.now();
+        
+        document.getElementById("fotoPerfil").src = (novaFotoURL || document.getElementById("fotoPerfil").src) + "?v=" + Date.now();
 
-      closeModal(); // fecha o modal primeiro!
+        closeModal();
 
-showCartAlert(
-  "Perfil atualizado com sucesso!",
-  "✅",
-  [
-    {
-      label: "Fechar",
-      action: () => {
-        closeCartAlert();
-      },
-      primary: true
-    }
-  ]
-);
-
-
+        showCartAlert(
+          "Perfil atualizado com sucesso!",
+          "✅",
+          [
+            {
+              label: "Fechar",
+              action: () => { closeCartAlert(); },
+              primary: true
+            }
+          ]
+        );
+      } catch (err) {
+        console.error("Erro ao salvar perfil:", err);
+        showCartAlert("Erro ao salvar perfil. Tente novamente.", "", [
+          { label: "Fechar", action: closeCartAlert, primary: true }
+        ]);
+      }
     };
 
-    window.logoutUser = () => {
-  showCartAlert(
-    "Deseja realmente sair da sua conta?",
-    "",
-    [
-      {
-        label: "Cancelar",
-        action: closeCartAlert,
-        primary: false
-      },
-      {
-        label: "Sair",
-        action: () => {
-          signOut(auth).then(() => {
-            window.location.href = "login.html";
-          });
-        },
-        primary: true
-      }
-    ]
-  );
-};
-
-    function showCartAlert(message, icon, buttons) {
-  document.getElementById("cartAlertMessage").textContent = message;
-  document.getElementById("cartAlertIcon").textContent = icon;
-
-  const btnContainer = document.getElementById("cartAlertButtons");
-  btnContainer.innerHTML = "";
-
-  buttons.forEach(btn => {
-    const b = document.createElement("button");
-    b.textContent = btn.label;
-    b.className = btn.primary ? "alert-btn-primary" : "alert-btn-secondary";
-    b.onclick = btn.action;
-    btnContainer.appendChild(b);
-  });
-
-  document.getElementById("cartAlert").style.display = "flex";
-}
-
-function closeCartAlert() {
-  document.getElementById("cartAlert").style.display = "none";
-}
+    /* --- Confirmar para sair --- */
+    window.logoutUser = function () {
+      showCartAlert(
+        "Deseja realmente sair da sua conta?",
+        "",
+        [
+          { label: "Cancelar", action: closeCartAlert, primary: false },
+          {
+            label: "Sair",
+            action: () => {
+              signOut(auth).then(() => {
+                window.location.replace("login.html");
+              }).catch(err => {
+                console.error("Erro ao deslogar:", err);
+                closeCartAlert();
+              });
+            },
+            primary: true
+          }
+        ]
+      );
+    };
 
   </script>
 
